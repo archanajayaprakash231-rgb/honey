@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BeePure — Raw Honey</title>
+<meta name="claude:search" content="BeePure is a single-page product story for a raw honey brand. Four full-screen scenes (misty lake, ingredients ring, benefits with a hand, dark kitchen) change on scroll, with a honey jar pinned throughout. Includes a cart with ml sizes, prices in Rs. and a checkout form with COD, UPI, card and net banking.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF4EC;--bg3:#F2E6D3;--accent:#C79A67;--ink:#2A2118;--sec:#4a3d30;--mark:#EDE3D4;--dark:#2B1F14;--lt:#F6EEE2;--hair:rgba(42,33,24,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--ink);font-family:Outfit,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;height:auto;user-select:none;-webkit-user-drag:none}
+button,input,textarea,select{font:inherit;color:inherit}
+#st{position:fixed;inset:0;height:100svh;overflow:hidden}
+.L{position:absolute;inset:0;overflow:hidden}
+.frame{position:absolute;width:calc(1440*var(--s));height:calc(900*var(--s));left:var(--fl);top:var(--ft)}
+#hero{background:#FBF4E9}
+#hero img,#hero video{position:absolute;width:102.78%;left:-.14%;top:-5.22%}
+#hero video{aspect-ratio:1168/784;opacity:0;transition:opacity .6s linear}
+#sc .frame img{position:absolute;width:100%;left:0;top:-3.75%}
+h1{position:absolute;left:0;width:100%;text-align:center;white-space:nowrap;font:400 100px/1 'Playfair Display',serif;letter-spacing:.06em;padding-left:.06em;color:transparent;background:linear-gradient(180deg,#F1E8D9 0%,var(--mark) 55%,#E5D8C4 100%);-webkit-background-clip:text;background-clip:text;transition:opacity .45s ease-out .06s}
+#nav{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;color:var(--ink);transition:color .5s,opacity .35s ease-out;letter-spacing:.01em}
+.lg{display:flex;align-items:center;gap:8px;font-family:"Playfair Display",serif;font-weight:500;font-size:1.2em}.lg svg{width:1.8em;height:1.8em}@media(max-width:640px){.lg span{display:none}}
+#nav.light{color:var(--lt)}
+#nav a{position:relative;padding:6px 2px;color:inherit;text-decoration:none;white-space:nowrap}
+#nav a:after{content:"";position:absolute;left:2px;right:2px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+#nav a:hover:after{transform:scaleX(1)}
+html.intro #nav,html.intro h1,html.intro #hero .frame,html.intro #jar{opacity:0}
+#ingr{pointer-events:none}
+.chip{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:translateX(-50%) scale(.7);transform-origin:50% 25%;transition:opacity .5s cubic-bezier(.25,.1,.25,1),transform .7s cubic-bezier(.3,0,.15,1)}
+#ingr.on .chip{opacity:1;transform:translateX(-50%)}
+.c{width:var(--chip);height:var(--chip);border-radius:50%;border:1px solid var(--hair);padding:4%;background:var(--bg)}
+#ben .c{width:var(--rt);height:var(--rt);flex:none;border-color:rgba(42,33,24,.16);background:var(--bg3)}
+.c i{display:block;width:100%;height:100%;border-radius:50%;background-size:204.8% 204.8%;background-repeat:no-repeat}
+.chip b{font-weight:500;font-size:var(--cn);margin-top:calc(.2*var(--chip));white-space:nowrap}
+.chip span{color:var(--sec);font-size:var(--cs);line-height:1.3;max-width:calc(2.3*var(--chip))}
+#ben{background:var(--bg3)}
+.rows{position:absolute;display:flex;flex-direction:column;gap:var(--rg)}
+.row{display:flex;align-items:center;gap:calc(.28*var(--rt));opacity:0;transform:translateX(60px);transition:opacity .6s cubic-bezier(.25,.1,.25,1),transform 1s cubic-bezier(.3,0,.05,1)}
+#ben.on .row{opacity:1;transform:none}
+#ben.on .row:nth-child(2){transition-delay:.12s}#ben.on .row:nth-child(3){transition-delay:.24s}
+h3{font:500 var(--rh)/1.2 'Playfair Display',serif}
+.row p{font-size:var(--rp);line-height:1.45;color:var(--sec);margin-top:.25em;max-width:var(--rw)}
+#sc{background:var(--dark)}
+.cta{position:absolute;left:0;right:0;text-align:center;color:var(--lt);display:flex;flex-direction:column;align-items:center}
+h2{font:400 var(--th)/1.3 'Playfair Display',serif;letter-spacing:.2em}
+.pr{font-size:var(--tf);margin-top:calc(var(--tb)*.6);color:var(--accent);letter-spacing:.04em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:var(--tb)}
+.cta h2,.pr,.btns,.ct{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+.pr{transition-delay:.1s}.btns{transform:translateY(18px);transition-delay:.15s}
+.ct{display:flex;gap:4px 26px;flex-wrap:wrap;justify-content:center;position:absolute;left:0;right:0;bottom:calc(max(14px,2.4svh) + env(safe-area-inset-bottom,0px));padding:0 max(14px,calc(42*var(--c)));align-items:center;color:var(--lt);font-size:var(--tf);letter-spacing:.03em;transform:translateY(14px);transition-delay:.25s}
+.ct a{color:var(--lt);text-decoration:none;padding:6px 2px;border-bottom:1px solid rgba(246,238,226,.35);transition:color .3s,border-color .3s}
+.ct a:hover{color:var(--accent);border-color:var(--accent)}
+.ct em{font-style:normal;color:var(--accent);margin-right:.5em}.ct span{opacity:.6}#sc.on .ct{opacity:1;transform:none}
+#sc.on .cta>*{opacity:1;transform:none}
+.pill{display:inline-block;border:1px solid rgba(246,238,226,.7);border-radius:999px;padding:.7em 2.2em;font-size:var(--tf);letter-spacing:.04em;color:var(--lt);background:none;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.pill:hover{background:var(--lt);color:var(--dark)}
+.pill.fill{background:var(--accent);border-color:var(--accent);color:var(--dark)}
+.pill.fill:hover{background:var(--lt);border-color:var(--lt)}
+#jar,#hand{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+#jar{z-index:5;filter:drop-shadow(0 18px 24px rgba(42,33,24,.18));transition:filter .9s ease}
+#hand{z-index:6;transform-origin:0 0}
+#shop{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:calc(5svh + env(safe-area-inset-bottom,0px));border:1px solid var(--ink);border-radius:999px;padding:.75em 1.8em;background:rgba(250,244,236,.7);color:var(--ink);cursor:pointer;white-space:nowrap;letter-spacing:.02em}
+#shop:hover{background:var(--ink);color:var(--lt)}
+#bd{position:fixed;inset:0;z-index:35;background:rgba(42,33,24,.45);opacity:0;pointer-events:none;transition:opacity .4s}
+#cart{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--bg);overflow-y:auto;padding:22px 22px 30px;transform:translateX(100%);transition:transform .6s cubic-bezier(.3,0,.15,1);box-shadow:-10px 0 40px rgba(42,33,24,.18);font-size:15px;color:var(--ink)}
+body.co #cart{transform:none}body.co #bd{opacity:1;pointer-events:auto}
+#cart h4{font:500 24px 'Playfair Display',serif}
+#cart h5{font-weight:500;margin:22px 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sec)}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.x{border:0;background:none;font-size:30px;line-height:1;cursor:pointer;min-width:32px;min-height:32px}
+.szs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sz{border:1px solid var(--hair);border-radius:14px;background:none;padding:12px;text-align:left;cursor:pointer;min-height:56px}
+.sz b{display:block;font-weight:500}.sz span{color:var(--sec);font-size:13px}
+.sz.on{background:var(--accent);border-color:var(--accent);color:var(--dark)}.sz.on span{color:var(--dark)}
+.q{display:flex;align-items:center;gap:12px}
+.q button,.ln button{width:32px;height:32px;border-radius:50%;border:1px solid var(--hair);background:none;cursor:pointer;font-size:18px}
+.bt{width:100%;margin-top:14px;border:0;border-radius:999px;background:var(--ink);color:var(--lt);padding:.95em 1.4em;cursor:pointer;font-weight:500;letter-spacing:.03em;transition:background .3s,color .3s}
+.bt:hover{background:var(--accent);color:var(--dark)}.bt:disabled{opacity:.4;cursor:not-allowed}
+.bt.o{background:none;color:var(--ink);border:1px solid var(--ink)}
+.box{background:var(--bg3);border-radius:16px;padding:14px}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.ln:last-child{border:0}.ln small{display:block;color:var(--sec)}
+.ln .a{display:flex;align-items:center;gap:6px}
+.tt{display:flex;justify-content:space-between;padding:4px 0;color:var(--sec)}
+.tt.g{color:var(--ink);font-weight:600;font-size:18px;border-top:1px solid var(--ink);margin-top:8px;padding-top:10px}
+#cart input,#cart textarea,#cart select{width:100%;border:1px solid var(--hair);border-radius:12px;background:var(--bg3);padding:.7em .9em;margin-bottom:10px;outline:0}
+#cart input:focus,#cart textarea:focus,#cart select:focus{border-color:var(--accent)}
+.pm{display:flex;gap:10px;align-items:center;border:1px solid var(--hair);border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer}
+.pm input{width:auto;margin:0;accent-color:var(--accent)}
+.pm:has(input:checked){border-color:var(--accent);background:var(--bg3)}
+.er{color:#9b3b22;font-size:13px;margin-top:8px;min-height:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<div id="st">
+ <div class="L" id="hero"><div class="frame" id="hf"><img id="plate" alt=""><video id="vA" muted playsinline preload="auto"></video><video id="vB" muted playsinline preload="auto"></video></div><h1 id="mark">BEEPURE</h1></div>
+ <div class="L" id="ingr"></div>
+ <div class="L" id="ben"><div class="rows" id="rows"></div></div>
+ <div class="L" id="sc"><div class="frame"><img id="splate" alt=""></div>
+  <div class="cta" id="cta"><h2>FROM THE HIVE,<br>STRAIGHT TO YOU.</h2><div class="pr">From Rs. 249</div><div class="btns"><a href="#" class="pill fill" data-a="open">Buy now</a><a href="#" class="pill" data-g="0">Discover</a></div></div><footer class="ct"><span>© BeePure</span><a href="tel:+919876543210"><em>Call</em>+91 98765 43210</a><a href="mailto:hello@beepure.in"><em>Email</em>hello@beepure.in</a></footer></div>
+ <img id="jar" alt="BeePure raw honey jar"><img id="hand" alt="">
+ <button id="shop" data-a="open">From Rs. 249 · Shop now</button>
+</div>
+<nav id="nav"><a href="#" data-g="0" class="lg" aria-label="BeePure home"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="12" cy="10" rx="4.5" ry="7" transform="rotate(-28 12 10)" fill="#fff" fill-opacity=".75" stroke="currentColor" stroke-width="1.2"/><ellipse cx="19" cy="9" rx="4.5" ry="7" transform="rotate(24 19 9)" fill="#fff" fill-opacity=".75" stroke="currentColor" stroke-width="1.2"/><ellipse cx="15" cy="20" rx="9" ry="6.8" fill="#C79A67"/><path d="M10.5 15.3v9.4M15 13.3v13.4M19.5 15.3v9.4" stroke="#2A2118" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="19" r="3.3" fill="#2A2118"/></svg><span>BeePure</span></a><a href="#" data-g="0">Home</a><a href="#" data-g="1">Products</a><a href="#" data-g="2">About</a><a href="#" data-g="3">Contact</a><a href="#" data-a="open" id="cn">Cart (0)</a></nav>
+<div id="bd"></div><aside id="cart" aria-label="Cart and checkout"></aside>
+<script>
+const P=(f,w)=>'https://images.higgs.ai/?default=1&output=webp&url='+encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_'+f+'.png')+'&w='+w+'&q=85';
+const IMG={hero:P('20261123_060932_bb1e06e4-8bd5-45a0-b4a4-24854cffb528',2048),scene:P('20261123_060933_bddedf90-ba56-477b-9c32-901bc025bdb0',2048),jar:P('20261123_061027_50e61758-34cf-4e20-b115-380d40ae9a87',1024),hand:P('20261123_061028_dd300bd1-4172-4809-abac-c1b9e7660381',1024),s1:P('20261123_060932_f7a02a74-f897-4398-b9ab-96ef9898e8bc',1024),s2:P('20261123_060932_90850cb3-1ec6-4622-b548-a8ca88dd30f0',1024)};
+const VID='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261123_070127_46bf2fe6-4037-462d-aa6a-55d52b357a2d.mp4';
+const Q=s=>document.querySelector(s),root=document.documentElement,reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const JR=680/592,HR=262/858,POS={tl:'1.15% 1.15%',tr:'98.85% 1.15%',bl:'1.15% 98.85%',br:'98.85% 98.85%'};
+const bz=(a,b,c,d)=>t=>{if(t<=0||t>=1)return t;let lo=0,hi=1,x;for(let i=0;i<24;i++){x=(lo+hi)/2;(3*a*x*(1-x)**2+3*c*x*x*(1-x)+x**3)<t?lo=x:hi=x}x=(lo+hi)/2;return 3*b*x*(1-x)**2+3*d*x*x*(1-x)+x**3};
+const EJ=bz(.3,0,.05,1),EP=bz(.3,0,.15,1),EF=bz(.25,.1,.25,1),EY=bz(.5,0,.1,1);
+const ph=(s,p)=>`<div class="c"><i style="background-image:url(${IMG[s]});background-position:${POS[p]}"></i></div>`;
+const CH=[['Wild Acacia','Floral &amp; light','s1','tl'],['Lavender','Calms and soothes','s1','tr'],['Honeycomb','Seals in the flavor','s1','bl'],['Bee Pollen','Protein &amp; Zinc','s1','br'],['Bee Resin','Supports your defences','s2','tl']];
+const RW=[['Clean Energy','Natural sugars give steady energy that lasts all through the day.','s2','tr'],['Soothes Throat','One warm spoonful coats and calms a dry, tired throat.','s2','bl'],['Raw &amp; Unfiltered','Never heated or filtered, so each enzyme and pollen grain is kept.','s2','br']];
+Q('#ingr').innerHTML=CH.map(c=>`<div class="chip">${ph(c[2],c[3])}<b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+Q('#rows').innerHTML=RW.map(c=>`<div class="row">${ph(c[2],c[3])}<div><h3>${c[0]}</h3><p>${c[1]}</p></div></div>`).join('');
+Q('#plate').src=IMG.hero;Q('#splate').src=IMG.scene;Q('#vA').src=VID;Q('#vB').src=VID;
+const jar=Q('#jar'),hand=Q('#hand'),nav=Q('#nav'),chips=[...document.querySelectorAll('.chip')],hf=Q('#hf');
+/* cutouts */
+async function sticker(g,w,h){
+await document.fonts.load("500 40px 'Playfair Display'");await document.fonts.load("500 16px Outfit");
+const d=g.getImageData(0,0,w,h).data,rc=new Float32Array(h),cc=new Float32Array(w);
+for(let j=Math.floor(h*.28);j<h*.92;j++)for(let i=0;i<w;i++){const k=(j*w+i)*4,r=d[k],gg=d[k+1],b=d[k+2];if(d[k+3]>200&&r>200&&gg>185&&b>150&&r-b>15&&r-b<75){rc[j]++;cc[i]++}}
+const mr=Math.max(...rc),mc=Math.max(...cc);let x0=w*.14,x1=w*.86,y0=h*.32,y1=h*.8;
+if(mr>w*.2){let a=-1,b=-1;for(let j=0;j<h;j++)if(rc[j]>mr*.25){if(a<0)a=j;b=j}let c0=-1,c1=-1;for(let i=0;i<w;i++)if(cc[i]>mc*.25){if(c0<0)c0=i;c1=i}
+if(a>=0&&c0>=0&&b-a>h*.12&&c1-c0>w*.3){y0=a;y1=b;x0=c0;x1=c1}}
+const pd=Math.max(4,w*.01);x0=Math.max(0,x0-pd);x1=Math.min(w,x1+pd);y0-=pd;y1+=pd;
+const bw=x1-x0,bh=y1-y0,cx=(x0+x1)/2,rad=Math.min(bw,bh)*.07,GOLD='rgba(199,154,103,.95)',INK='#3A2A1B';
+const rr=(i,lw,col)=>{g.lineWidth=lw;g.strokeStyle=col;g.beginPath();g.roundRect(x0+i,y0+i,bw-2*i,bh-2*i,Math.max(1,rad-i*.6));g.stroke()};
+const LS=v=>{if('letterSpacing' in g)g.letterSpacing=v+'px'};
+const T=(txt,fam,wt,k,wd,y,col)=>{let f=60;g.font=`${wt} ${f}px ${fam}`;LS(f*k);f*=wd/g.measureText(txt).width;g.font=`${wt} ${f}px ${fam}`;LS(f*k);g.fillStyle='rgba(255,255,255,.65)';g.fillText(txt,cx+f*k/2,y+1);g.fillStyle=col;g.fillText(txt,cx+f*k/2,y);return f};
+g.save();g.globalCompositeOperation='source-atop';
+const gr=g.createLinearGradient(x0,y0,x0,y1);gr.addColorStop(0,'#F7EEDC');gr.addColorStop(.5,'#F2E6CF');gr.addColorStop(1,'#E9DBC1');
+g.fillStyle=gr;g.beginPath();g.roundRect(x0,y0,bw,bh,rad);g.fill();
+rr(bw*.03,Math.max(1.4,bw*.007),GOLD);rr(bw*.055,Math.max(.8,bw*.003),'rgba(199,154,103,.55)');
+const sc=Math.min(bw*.13,bh*.19)/32;g.save();g.translate(cx-16*sc,y0+bh*.075);g.scale(sc,sc);
+g.strokeStyle=INK;g.lineWidth=1.2;g.fillStyle='rgba(255,255,255,.85)';
+for(const[ex,ey,rot]of[[12,10,-28],[19,9,24]]){g.beginPath();g.ellipse(ex,ey,4.5,7,rot*Math.PI/180,0,7);g.fill();g.stroke()}
+g.fillStyle='#C79A67';g.beginPath();g.ellipse(15,20,9,6.8,0,0,7);g.fill();
+g.strokeStyle='#2A2118';g.lineWidth=2.4;g.lineCap='round';g.beginPath();for(const sx of[10.5,15,19.5]){g.moveTo(sx,sx==15?13.3:15.3);g.lineTo(sx,sx==15?26.7:24.7)}g.stroke();
+g.fillStyle='#2A2118';g.beginPath();g.arc(25,19,3.3,0,7);g.fill();g.restore();
+g.textAlign='center';g.textBaseline='middle';
+T('BeePure',"'Playfair Display',serif",500,.05,bw*.6,y0+bh*.42,INK);
+g.strokeStyle=GOLD;g.lineWidth=Math.max(1,bw*.004);const dy=y0+bh*.54;g.beginPath();g.moveTo(cx-bw*.22,dy);g.lineTo(cx-bw*.05,dy);g.moveTo(cx+bw*.05,dy);g.lineTo(cx+bw*.22,dy);g.stroke();
+g.fillStyle=GOLD;g.beginPath();g.moveTo(cx,dy-bw*.014);g.lineTo(cx+bw*.014,dy);g.lineTo(cx,dy+bw*.014);g.lineTo(cx-bw*.014,dy);g.fill();
+T('RAW HONEY','Outfit,sans-serif',500,.3,bw*.46,y0+bh*.63,INK);
+const f3=Math.min(bw*.05,bh*.07);g.font=`500 ${f3}px Outfit,sans-serif`;LS(f3*.2);g.fillStyle='#4a3d30';
+['PURE','NATURAL'].forEach((t,i)=>g.fillText(t,cx+f3*.1,y0+bh*(.77+i*.11)));
+LS(0);g.restore()}
+async function stickerOld(g,w,h){
+await document.fonts.load("500 40px 'Playfair Display'");await document.fonts.load("500 16px Outfit");
+const d=g.getImageData(0,0,w,h).data;const rc=new Float32Array(h),cc=new Float32Array(w);
+for(let j=Math.floor(h*.28);j<h*.92;j++)for(let i=0;i<w;i++){const k=(j*w+i)*4,r=d[k],gg=d[k+1],b=d[k+2];if(d[k+3]>200&&r>200&&gg>185&&b>150&&r-b>15&&r-b<75){rc[j]++;cc[i]++}}
+const mr=Math.max(...rc),mc=Math.max(...cc);let x0=w*.14,x1=w*.86,y0=h*.32,y1=h*.8;
+if(mr>w*.2){let a=-1,b=-1;for(let j=0;j<h;j++)if(rc[j]>mr*.25){if(a<0)a=j;b=j}let c0=-1,c1=-1;for(let i=0;i<w;i++)if(cc[i]>mc*.25){if(c0<0)c0=i;c1=i}
+if(a>=0&&c0>=0&&b-a>h*.12&&c1-c0>w*.3){y0=a-2;y1=b+2;x0=c0-2;x1=c1+2}}
+const bw=x1-x0,bh=y1-y0,cx=(x0+x1)/2,rad=Math.min(bw,bh)*.06;
+g.save();g.globalCompositeOperation='source-atop';
+g.beginPath();g.roundRect(x0,y0,bw,bh,rad);g.fillStyle='#F3E9D6';g.fill();
+g.lineWidth=Math.max(1,bw*.006);g.strokeStyle='rgba(199,154,103,.9)';g.beginPath();g.roundRect(x0+bw*.04,y0+bw*.04,bw*.92,bh-bw*.08,rad);g.stroke();
+g.save();g.translate(cx-bw*.07,y0+bh*.07);g.scale(bw*.14/32,bw*.14/32);
+g.strokeStyle='#3A2A1B';g.lineWidth=1.2;g.fillStyle='rgba(255,255,255,.8)';
+for(const[ex,ey,rot]of[[12,10,-28],[19,9,24]]){g.beginPath();g.ellipse(ex,ey,4.5,7,rot*Math.PI/180,0,7);g.fill();g.stroke()}
+g.fillStyle='#C79A67';g.beginPath();g.ellipse(15,20,9,6.8,0,0,7);g.fill();
+g.strokeStyle='#2A2118';g.lineWidth=2.4;g.lineCap='round';g.beginPath();for(const sx of[10.5,15,19.5]){g.moveTo(sx,sx==15?13.3:15.3);g.lineTo(sx,sx==15?26.7:24.7)}g.stroke();
+g.fillStyle='#2A2118';g.beginPath();g.arc(25,19,3.3,0,7);g.fill();g.restore();
+g.textAlign='center';g.textBaseline='middle';g.fillStyle='#3A2A1B';
+const ls=(f,k)=>{if('letterSpacing' in g)g.letterSpacing=f*k+'px'};
+let fs=60;g.font=`500 ${fs}px 'Playfair Display',serif`;ls(fs,.04);fs*=bw*.7/g.measureText('BeePure').width;g.font=`500 ${fs}px 'Playfair Display',serif`;ls(fs,.04);
+g.fillText('BeePure',cx,y0+bh*.42);
+let f2=bw*.075;g.font=`500 ${f2}px Outfit,sans-serif`;ls(f2,.3);g.fillText('RAW HONEY',cx+f2*.15,y0+bh*.58);
+g.fillStyle='#4a3d30';let f3=bw*.052;g.font=`500 ${f3}px Outfit,sans-serif`;ls(f3,.18);
+['PURE','NATURAL','REAL'].forEach((s,i)=>g.fillText(s,cx+f3*.09,y0+bh*(.72+i*.09)));
+ls(1,0);g.restore()}
+async function cut(url,[x,y,w,h],lab){try{const im=new Image();im.crossOrigin='anonymous';im.src=url;await im.decode();const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.drawImage(im,x,y,w,h,0,0,w,h);if(lab)await sticker(g,w,h);const d=g.getImageData(0,0,w,h);let a=new Uint8ClampedArray(w*h);for(let i=0;i<a.length;i++)a[i]=d.data[i*4+3];
+const er=s=>{const o=new Uint8ClampedArray(s.length);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i;let m=s[k];if(i>0&&s[k-1]<m)m=s[k-1];if(i<w-1&&s[k+1]<m)m=s[k+1];if(j>0&&s[k-w]<m)m=s[k-w];if(j<h-1&&s[k+w]<m)m=s[k+w];o[k]=m}return o};
+a=er(er(a));const f=new Uint8ClampedArray(a.length);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i;let t=4*a[k],n=4;if(i>0){t+=a[k-1];n++}if(i<w-1){t+=a[k+1];n++}if(j>0){t+=a[k-w];n++}if(j<h-1){t+=a[k+w];n++}f[k]=t/n}
+for(let i=0;i<f.length;i++)d.data[i*4+3]=f[i];g.putImageData(d,0,0);if(lab){let bb=h-1;out:for(let j=h-1;j>=0;j--)for(let i=0;i<w;i++)if(f[j*w+i]>40){bb=j;break out}jarPad=h-1-bb}const b=await new Promise(r=>cv.toBlob(r,'image/webp',.92));return b?URL.createObjectURL(b):url}catch(e){return url}}
+/* tween */
+const ch={jar:{v:[0,0,0],a:[]},hero:{v:[1],a:[]},bene:{v:[0],a:[]},handOut:{v:[0],a:[]},rows:{v:[0],a:[]},scene:{v:[0],a:[]},io:{v:[0],a:[]}};
+function tw(k,to,o){const C=ch[k],n=performance.now();to=[].concat(to);to.forEach((t,i)=>{const p=Array.isArray(o)?o[i]:o;C.a[i]={f:C.v[i],t,t0:n+(p.dl||0),d:p.d,e:p.e}})}
+function snap(k,to){ch[k].v=[].concat(to);ch[k].a=[]}
+/* layout */
+let jarPad=0,vw,vh,s,c,fl,ft,ul,ut,port,K=[],K2x,hx0,hw,handTop,W=300,state=0,started=false;
+function L(){vw=innerWidth;vh=Q('#st').clientHeight;s=Math.max(vw/1440,vh/900);c=Math.min(vw/1440,vh/900);fl=(vw-1440*s)/2;ft=(vh-900*s)/2;ul=(vw-1440*c)/2;ut=(vh-900*c)/2;port=vw/vh<.9;
+const S=root.style,set=(k,v)=>S.setProperty(k,v);set('--s',s+'px');set('--fl',fl+'px');set('--ft',ft+'px');
+nav.style.fontSize=Math.max(11,17*c)+'px';nav.style.padding=`calc(${28*c}px + env(safe-area-inset-top,0px)) ${Math.max(12,42*c)}px 0`;
+const nb=nav.getBoundingClientRect().bottom,F=(x,y,w)=>[fl+x*s,ft+y*s,w*s],U=(x,y,w)=>[ul+x*c,ut+y*c,w*c];
+let k0=F(720,490,290);if(port)k0[2]=Math.min(k0[2],.48*vw);const k4=F(720,793,183);k4[1]-=13;let k1,k2,dy=0;
+const rowsEl=Q('#rows'),cta=Q('#cta');
+if(!port){const chip=Math.max(44,116*c);dy=Math.max(0,nb+6-(ut+196*c-chip/2));const kx=Math.max(c,.96*vw/1440);
+set('--chip',chip+'px');set('--cn',Math.max(12,21*c)+'px');set('--cs',Math.max(11,17.5*c)+'px');
+[[230,421],[454,268],[720,196],[988,278],[1212,439]].forEach((p,i)=>{chips[i].style.left=vw/2+(p[0]-720)*kx+'px';chips[i].style.top=ut+p[1]*c+dy-chip/2+'px'});
+k1=U(720,1012,466);k1[1]+=dy;k2=U(465,640,300);hw=k2[2]*3.05;hx0=k2[0]-.56*hw;k2[0]=hx0+.63*hw;
+set('--rt',Math.max(48,96*c)+'px');set('--rh',Math.max(14,25*c)+'px');set('--rp',Math.max(11,16.5*c)+'px');set('--rg',Math.max(14,40*c)+'px');set('--rw',Math.max(200,330*c)+'px');
+Object.assign(rowsEl.style,{left:ul+915*c+'px',right:'auto',top:'50%',transform:'translateY(-44%)'});
+set('--th',Math.max(17,34*c)+'px');set('--tf',Math.max(12,16*c)+'px');set('--tb',Math.max(16,30*c)+'px');cta.style.top=ut+150*c+'px'}
+else{const chip=Math.min(Math.max(58,.17*vw),96),top=Math.max(64,.06*vh)+chip/2+8,r2=top+chip+Math.max(84,.1*vh);
+set('--chip',chip+'px');set('--cn',Math.min(Math.max(12,.034*vw),17)+'px');set('--cs',Math.min(Math.max(11,.029*vw),15)+'px');
+[[.25,r2],[.2,top+.35*chip],[.5,top],[.8,top+.35*chip],[.75,r2]].forEach((p,i)=>{chips[i].style.left=p[0]*vw+'px';chips[i].style.top=p[1]+.55*chip-chip/2+'px'});
+const bot=Math.max(...chips.map(e=>e.offsetTop+e.offsetHeight)),w1=Math.min(.72*vw,.42*vh);k1=[vw/2,Math.max(vh+.16*w1*JR,bot+10+w1*JR),w1];
+const w2=Math.min(.40*vw,.22*vh);hw=3.2*w2;hx0=vw/2-.63*hw;k2=[vw/2,.8*vh,w2];
+set('--rt',Math.min(Math.max(48,.13*vw),76)+'px');set('--rh',Math.min(Math.max(15,.042*vw),22)+'px');set('--rp',Math.min(Math.max(12,.033*vw),16)+'px');set('--rg',Math.min(Math.max(12,.022*vh),26)+'px');set('--rw','none');
+const m=Math.max(18,.06*vw);Object.assign(rowsEl.style,{left:m+'px',right:m+'px',top:Math.max(64,.07*vh)+10+'px',transform:'none'});
+set('--th',Math.min(Math.max(16,.052*vw),34)+'px');set('--tf','14px');set('--tb','20px');cta.style.top=Math.max(84,.13*vh)+'px'}
+k2[1]+=32;k2[0]+=12;K=[[k0[0],k0[1]+21,k0[2]],[k1[0],k1[1]-46,k1[2]],k2,k4];W=Math.max(...K.map(k=>k[2]));jar.style.width=W+'px';hand.style.width=hw+'px';handTop=k2[1]-32+.13*(k2[2]*JR)-.30*(hw*HR);
+const sh=Q('#shop');sh.style.fontSize=Math.max(13,15*c)+'px';
+/* wordmark */
+const m=Q('#mark'),r=document.createRange();m.style.fontSize='100px';r.selectNodeContents(m);const w0=r.getBoundingClientRect().width||1;
+const fs=100*(port?.9*vw:Math.min(960*s,.9*vw))/w0;m.style.fontSize=fs+'px';
+const jh=k0[2]*JR,cc=k0[1]-jh+.25*jh;let t=cc-.554*fs;if(t+.2*fs<nb+12)t=nb+12-.2*fs;m.style.top=t+'px';
+if(!started)ch.io.v[0]=.276*vh}
+/* state */
+let timers=[];
+function go(n,inst){const prev=state;state=n;jar.style.filter=n==3?'drop-shadow(0 4px 5px rgba(20,10,0,.55))':'';timers.forEach(clearTimeout);timers=[];
+const T={jar:K[n],hero:n==0?1:0,bene:n>=2?1:0,handOut:n==3?1:0,rows:n==2?1:0,scene:n==3?1:0};
+if(inst||reduced){for(const k in T)snap(k,T[k])}
+else{tw('jar',T.jar,prev==2&&n==3?[{d:700,e:EJ},{d:1600,e:EY},{d:1600,e:EJ}]:{d:1150,e:EJ});
+tw('hero',T.hero,{d:700,e:EP});tw('bene',T.bene,{d:650,e:EP});
+tw('handOut',T.handOut,n==2&&prev==3?{dl:150,d:650,e:EP}:{d:600,e:EP});
+tw('rows',T.rows,{d:n==2?500:400,e:EF,dl:n==2&&prev==3?300:0});
+tw('scene',T.scene,{d:650,e:EP,dl:n==3?350:0})}
+const fw=n>prev;[['#ingr',1,1000,600],['#ben',2,550,350],['#sc',3,1350,1350]].forEach(([id,st,a,b])=>{const e=Q(id);e.classList.remove('on');if(n==st){const d=inst||reduced?0:fw?a:b;timers.push(setTimeout(()=>e.classList.add('on'),d))}})}
+/* frame */
+let wasHidden=false;
+function tick(now){for(const k in ch){const C=ch[k];C.a.forEach((a,i)=>{if(!a)return;const p=(now-a.t0)/a.d;if(p<0)return;if(p>=1){C.v[i]=a.t;C.a[i]=null}else C.v[i]=a.f+(a.t-a.f)*a.e(p)})}
+const [x,y,w]=ch.jar.v,io=ch.io.v[0],hero=ch.hero.v[0],bene=ch.bene.v[0],ho=ch.handOut.v[0];
+jar.style.transform=`translate3d(${x-W/2}px,${y-W*JR+io+jarPad*w/592}px,0) scale(${w/W})`;
+Q('#hero').style.opacity=hero;hf.style.transform=`translateY(${io}px) scale(${1+(1-hero)*.06})`;
+Q('#ben').style.transform=`translateY(${(1-bene)*100}%)`;Q('#rows').style.opacity=ch.rows.v[0];
+Q('#sc').style.transform=`translateY(${(1-ch.scene.v[0])*100}%)`;
+hand.style.transform=`translate3d(${hx0-ho*(hx0+1.05*hw)}px,${handTop+(1-bene)*vh}px,0)`;
+nav.classList.toggle('light',ch.scene.v[0]>.96);
+const sh=Q('#shop');sh.style.opacity=Math.max(0,hero*2-1);sh.style.pointerEvents=hero>.6?'auto':'none';
+const hid=state!=0&&hero<.01;if(hid!==wasHidden){wasHidden=hid;if(hid){vA.pause();vB.pause()}else if(!reduced)cur.play().catch(()=>{})}
+if(!hid&&!reduced&&started&&!xf&&cur.duration&&!cur.paused&&cur.duration-cur.currentTime<.6){xf=1;oth.currentTime=0;oth.style.zIndex=2;cur.style.zIndex=1;oth.play().catch(()=>{});oth.style.opacity=1;setTimeout(()=>{cur.pause();cur.style.opacity=0;[cur,oth]=[oth,cur];xf=0},600)}
+requestAnimationFrame(tick)}
+const vA=Q('#vA'),vB=Q('#vB');let cur=vA,oth=vB,xf=0;
+/* input */
+let lock=0,acc=0,lT=0,lD=0,ty=0,done=0;const open=()=>document.body.classList.contains('co');
+function step(d){const n=Math.min(3,Math.max(0,state+d));if(n!=state){go(n);lock=performance.now()+1000}}
+addEventListener('wheel',e=>{if(open())return;e.preventDefault();const n=performance.now(),d=e.deltaY;if(n-lT>160||Math.abs(d)>1.6*Math.abs(lD)+4)acc=0;lT=n;lD=d;if(n<lock)return;acc+=d;if(Math.abs(acc)>24){step(Math.sign(acc));acc=0}},{passive:false});
+addEventListener('touchstart',e=>{ty=e.touches[0].clientY;done=0},{passive:true});
+addEventListener('touchmove',e=>{if(open())return;e.preventDefault();const d=ty-e.touches[0].clientY;if(!done&&Math.abs(d)>40&&performance.now()>=lock){done=1;step(Math.sign(d))}},{passive:false});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&open()){cl();return}if(open()||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key;
+if(['ArrowDown','PageDown',' '].includes(k)){e.preventDefault();performance.now()>=lock&&step(1)}else if(['ArrowUp','PageUp'].includes(k)){e.preventDefault();performance.now()>=lock&&step(-1)}else if(k=='Home')go(0);else if(k=='End')go(3)});
+addEventListener('resize',()=>{L();go(state,true)});
+/* ===== cart ===== */
+const SZ=[[100,249],[250,499],[500,899],[1000,1599]],money=n=>'Rs. '+n.toLocaleString('en-IN'),label=m=>m>=1000?m/1000+' L':m+' ml';
+let cart={},sel=250,qty=1,step_='shop',F0={name:'',phone:'',addr:'',pin:'',pm:'cod',upi:'',bank:'SBI'},oid='';
+const cEl=Q('#cart'),price=m=>SZ.find(z=>z[0]==m)[1];
+const items=()=>Object.entries(cart).map(([m,q])=>({m:+m,q,p:price(m)*q}));
+const sub=()=>items().reduce((a,i)=>a+i.p,0),ship=()=>sub()==0||sub()>=999?0:50,cnt=()=>items().reduce((a,i)=>a+i.q,0),ml=()=>items().reduce((a,i)=>a+i.m*i.q,0);
+function sum(){const t=sub()+ship();return `<div class="tt"><span>Subtotal (${cnt()} bottle${cnt()>1?'s':''}, ${label(ml())})</span><span>${money(sub())}</span></div><div class="tt"><span>Delivery</span><span>${ship()?money(ship()):'Free'}</span></div><div class="tt g"><span>Total</span><span>${money(t)}</span></div>`}
+function R(){Q('#cn').textContent=`Cart (${cnt()})`;let h='';
+if(step_=='shop'){h=`<div class="hd"><h4>BeePure Raw Honey</h4><button class="x" data-a="close" aria-label="Close">×</button></div>
+<h5>Choose bottle size</h5><div class="szs">${SZ.map(z=>`<button class="sz ${z[0]==sel?'on':''}" data-sz="${z[0]}"><b>${label(z[0])}</b><span>${money(z[1])}</span></button>`).join('')}</div>
+<h5>Quantity</h5><div class="q"><button data-a="qm">−</button><b>${qty}</b><button data-a="qp">+</button><span style="color:var(--sec)">${label(sel*qty)} · ${money(price(sel)*qty)}</span></div>
+<button class="bt" data-a="add">Add to cart · ${money(price(sel)*qty)}</button>
+<h5>Your cart</h5><div class="box">${items().length?items().map(i=>`<div class="ln"><div>BeePure Raw Honey · ${label(i.m)}<small>${i.q} × ${money(price(i.m))} = ${money(i.p)}</small></div><div class="a"><button data-dec="${i.m}">−</button><b>${i.q}</b><button data-inc="${i.m}">+</button><button data-rm="${i.m}" aria-label="Remove">×</button></div></div>`).join('')+sum():'<small style="color:var(--sec)">Your cart is empty. Pick a size and add it.</small>'}</div>
+<button class="bt" data-a="pay" ${items().length?'':'disabled'}>Proceed to payment</button>`}
+else if(step_=='pay'){h=`<div class="hd"><h4>Delivery &amp; payment</h4><button class="x" data-a="close" aria-label="Close">×</button></div>
+<h5>Your details</h5><input data-f="name" placeholder="Full name" autocomplete="name" value="${F0.name}"><input data-f="phone" placeholder="Mobile number" inputmode="numeric" maxlength="10" autocomplete="tel" value="${F0.phone}"><textarea data-f="addr" rows="3" placeholder="Full address" autocomplete="street-address">${F0.addr}</textarea><input data-f="pin" placeholder="Pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code" value="${F0.pin}">
+<h5>Payment method</h5>${[['cod','Cash on Delivery'],['upi','UPI (GPay, PhonePe, Paytm)'],['card','Credit / Debit card'],['nb','Net banking']].map(p=>`<label class="pm"><input type="radio" name="pm" value="${p[0]}" ${F0.pm==p[0]?'checked':''}>${p[1]}</label>`).join('')}
+<div id="x-upi" ${F0.pm=='upi'?'':'hidden'}><input data-f="upi" placeholder="UPI ID (name@bank)" value="${F0.upi}"></div>
+<div id="x-card" ${F0.pm=='card'?'':'hidden'}><input placeholder="Card number" inputmode="numeric" maxlength="19"><div style="display:flex;gap:10px"><input placeholder="MM/YY" maxlength="5"><input placeholder="CVV" type="password" maxlength="4"></div></div>
+<div id="x-nb" ${F0.pm=='nb'?'':'hidden'}><select data-f="bank">${['SBI','HDFC Bank','ICICI Bank','Axis Bank','Indian Bank','Canara Bank'].map(b=>`<option ${F0.bank==b?'selected':''}>${b}</option>`).join('')}</select></div>
+<h5>Order summary</h5><div class="box">${items().map(i=>`<div class="tt"><span>${i.q} × ${label(i.m)}</span><span>${money(i.p)}</span></div>`).join('')}${sum()}</div>
+<div class="er" id="er"></div><button class="bt" data-a="place">${F0.pm=='cod'?'Place order':'Pay'} · ${money(sub()+ship())}</button><button class="bt o" data-a="back">Back to cart</button>`}
+else{h=`<div class="hd"><h4>Thank you, ${F0.name.split(' ')[0]}!</h4><button class="x" data-a="close" aria-label="Close">×</button></div><div class="box" style="margin-top:18px"><b>Order ${oid} confirmed</b><div style="color:var(--sec);margin:6px 0 12px">${F0.pm=='cod'?'Pay Rs. '+(sub()+ship()).toLocaleString('en-IN')+' in cash on delivery.':'Payment received via '+({upi:'UPI',card:'card',nb:'net banking'})[F0.pm]+'.'} Delivering to ${F0.addr}, ${F0.pin}.</div>${items().map(i=>`<div class="tt"><span>${i.q} × ${label(i.m)}</span><span>${money(i.p)}</span></div>`).join('')}${sum()}</div><button class="bt" data-a="fin">Continue shopping</button>`}
+cEl.innerHTML=h}
+function op(){document.body.classList.add('co');step_=step_=='done'?'done':'shop';R();cEl.scrollTop=0}
+function cl(){document.body.classList.remove('co')}
+cEl.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.sz){sel=+d.sz;R();return}if(d.inc){cart[d.inc]++;R();return}if(d.dec){if(--cart[d.dec]<1)delete cart[d.dec];R();return}if(d.rm){delete cart[d.rm];R();return}
+const a=d.a;if(a=='close')cl();else if(a=='qm'){qty=Math.max(1,qty-1);R()}else if(a=='qp'){qty=Math.min(20,qty+1);R()}
+else if(a=='add'){cart[sel]=(cart[sel]||0)+qty;qty=1;R()}else if(a=='pay'){step_='pay';R();cEl.scrollTop=0}else if(a=='back'){step_='shop';R()}
+else if(a=='fin'){cart={};step_='shop';R();cl()}
+else if(a=='place'){const er=Q('#er'),f=F0;let m='';if(f.name.trim().length<2)m='Please enter your name.';else if(!/^[6-9]\d{9}$/.test(f.phone))m='Enter a valid 10-digit mobile number.';else if(f.addr.trim().length<8)m='Please enter your full address.';else if(!/^[1-9]\d{5}$/.test(f.pin))m='Enter a valid 6-digit pincode.';else if(f.pm=='upi'&&!/^[\w.\-]{2,}@[\w]{2,}$/.test(f.upi.trim()))m='Enter a valid UPI ID, like name@bank.';
+if(m){er.textContent=m;return}oid='BEEPURE'+Math.floor(100000+Math.random()*900000);step_='done';R();cEl.scrollTop=0}});
+cEl.addEventListener('input',e=>{const k=e.target.dataset.f;if(k)F0[k]=e.target.value;if(e.target.name=='pm'){F0.pm=e.target.value;['upi','card','nb'].forEach(x=>Q('#x-'+x).hidden=x!=F0.pm);Q('[data-a=place]').textContent=(F0.pm=='cod'?'Place order':'Pay')+' · '+money(sub()+ship())}});
+Q('#bd').onclick=cl;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a=open],[data-g]');if(!a||a.closest('#cart'))return;e.preventDefault();if(a.dataset.a=='open')op();else go(+a.dataset.g)});
+/* boot */
+L();R();go(0,true);requestAnimationFrame(tick);
+(async()=>{const fin=()=>{if(started)return;started=true;root.classList.remove('intro');L();if(reduced)ch.io.v[0]=0;else tw('io',0,{d:1600,e:bz(.5,0,0,1)});if(!reduced)vA.play().then(()=>{vA.style.opacity=1}).catch(()=>{})};
+root.classList.add('intro');const fo=setTimeout(fin,3500);
+try{const [j,h]=await Promise.all([cut(IMG.jar,[214,158,592,680],true),cut(IMG.hand,[0,240,858,262]),document.fonts.load("400 40px 'Playfair Display'"),document.fonts.load('400 16px Outfit')]);
+await Promise.all([[jar,j],[hand,h]].map(([el,u])=>{el.src=u;return el.decode().catch(()=>{})}))}catch(e){jar.src=IMG.jar;hand.src=IMG.hand}
+clearTimeout(fo);fin()})();
+window.hiven=window.beepure={go,get state(){return state}};
+</script></body></html>
